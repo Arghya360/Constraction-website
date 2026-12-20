@@ -1,0 +1,59 @@
+/**
+ * EliminÄƒ spaÈ›iul stÃ¢nga/dreapta Ã®ntre #viewport È™i conÈ›inutul Elementor
+ * cÃ¢nd Tema pune #pristine-site-content / wrapper-e fÄƒrÄƒ clasÄƒ + containerul Elementor
+ * adaugÄƒ --padding-inline / boxed max-width.
+ * Doar pe body.elementor-page (lÄƒsÄƒm paginile fÄƒrÄƒ Elementor neschimbate).
+ */
+
+body.elementor-page #page,
+body.elementor-page #pristine-site-content,
+body.elementor-page #pristine-site-content>div,
+body.elementor-page #pristine-site-content>div>div {
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+body.elementor-page .elementor {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Elementor 3+ â€” secÈ›iunile de nivel 1: direct sub .elementor sau sub .elementor-inner (unele setup-uri) */
+
+body.elementor-page .elementor>.e-con,
+body.elementor-page .elementor>.e-con--boxed,
+body.elementor-page .elementor>.elementor-inner>.e-con,
+body.elementor-page .elementor>.elementor-section-wrap>.e-con {
+    --padding-inline: 0;
+    --padding-left: 0;
+    --padding-right: 0;
+    --container-default-padding-x: 0;
+}
+
+body.elementor-page .elementor>.elementor-inner,
+body.elementor-page .elementor>.elementor-section-wrap {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+}
+
+/* SecÈ›iuni Elementor clasic (pre-flex) â€” boxed inscrie lÄƒÈ›imea Ã®n ecran */
+
+body.elementor-page .elementor-section.elementor-section-boxed>.elementor-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}

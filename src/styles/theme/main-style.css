@@ -1,0 +1,24 @@
+/**
+* Theme Name: Rebarra
+* Theme URI: https://modeltheme.com/rebarra
+* Description: Rebarra is a construction and renovation WordPress theme for general contractors, builders, renovation and remodelling companies, design-and-build firms and fit-out specialists. Present your services, projects, process, team and quotes with Elementor layouts, a header and footer builder, and a bold high-contrast design.
+* Version: 1.0.0
+* Requires at least: 6.8
+* Requires PHP: 7.4
+* Author: ModelTheme
+* Author URI: https://modeltheme.com/
+* License: GNU General Public License v2 or later
+* License URI: http://www.gnu.org/licenses/gpl-2.0.html
+* Domain Path: /languages
+* Text Domain: rebarra
+* Tested up to: 7.1
+* Copyright 2026 ModelTheme
+* Tags: one-column, two-columns, custom-menu, custom-logo, featured-images, threaded-comments, translation-ready, full-width-template
+* 
+* This theme, like WordPress, is licensed under the GPL.
+* Use it to make something cool, have fun, and share what you've learned with others.
+*/
+
+aside.mt-service-sidebar a.mt-service-btn.mt-service-btn--full {
+    color: #fff;
+}

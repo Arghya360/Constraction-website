@@ -1,0 +1,217 @@
+/* Rebarra Team Badges */
+
+.gk-team__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--gk-cols, 4), minmax(0, 1fr));
+    gap: 84px 24px;
+    padding-top: 44px;
+}
+
+.gk-team__card {
+    position: relative;
+    height: 500px;
+}
+
+.gk-team__back {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--gk-radius);
+    background-color: var(--gk-ink);
+    overflow: hidden;
+    transition: background-color .4s, box-shadow .4s;
+}
+
+.gk-team__back::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--gk-accent) 0 12px, var(--gk-ink) 12px 24px);
+}
+
+.gk-team__figure {
+    position: absolute;
+    inset: -60px 0 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0 0 var(--gk-radius) var(--gk-radius);
+    pointer-events: none;
+}
+
+.gk .gk-team__person {
+    position: static;
+    width: auto;
+    max-width: none;
+    height: 92%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    transform-origin: 50% 100%;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.gk-team__plate {
+    position: absolute;
+    z-index: 6;
+    left: 14px;
+    right: 14px;
+    bottom: 24px;
+    padding: 18px 20px;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: var(--gk-ink);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+.gk .gk-team__name {
+    font-family: var(--gk-head);
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: var(--gk-ink);
+}
+
+.gk .gk-team__name a,
+.gk .gk-team__name a:hover {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+}
+
+.gk-team__role {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--gk-accent-text);
+}
+
+.gk-team__more {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.gk-team__in {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.gk .gk-team__text {
+    padding-top: 12px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--gk-muted);
+}
+
+.gk-team__exp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gk-team__ico {
+    display: inline-flex;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.gk-team__ico svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.gk-team__foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+}
+
+.gk-team__foot .gk-link {
+    margin-right: auto;
+    font-size: 15px;
+}
+
+.gk .gk-team__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+    transition: background-color .2s, color .2s;
+}
+
+.gk .gk-team__btn:hover {
+    background: var(--gk-ink);
+    color: var(--gk-accent);
+}
+
+@media (hover: hover) {
+    .gk-team__more {
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1);
+    }
+    .gk-team__in {
+        visibility: hidden;
+        transition: visibility .45s;
+    }
+    .gk-team__card:hover .gk-team__more,
+    .gk-team__card:focus-within .gk-team__more {
+        grid-template-rows: 1fr;
+    }
+    .gk-team__card:hover .gk-team__in,
+    .gk-team__card:focus-within .gk-team__in {
+        visibility: visible;
+    }
+    .gk-team__card:hover .gk-team__back,
+    .gk-team__card:focus-within .gk-team__back {
+        background-color: var(--gk-accent);
+        box-shadow: 12px 12px 0 var(--gk-ink);
+    }
+    .gk-team__card:hover .gk-team__person,
+    .gk-team__card:focus-within .gk-team__person {
+        transform: scale(1.06);
+    }
+}
+
+@media (hover: none) {
+    .gk-team__card {
+        height: 600px;
+    }
+    .gk-team__figure {
+        bottom: 120px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .gk-team__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 84px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gk-team__grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 76px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gk-team__back,
+    .gk .gk-team__person,
+    .gk-team__more {
+        transition: none;
+    }
+}

@@ -1,0 +1,51 @@
+/* Rebarra Crane Bays */
+.gk-bays { position: relative; display: flex; height: var(--gk-bays-h, 720px); overflow: hidden; background: var(--gk-ink); color: #FFFFFF; }
+.gk-bay { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-left: 2px solid var(--gk-ink); transition: flex-grow .8s cubic-bezier(.7, 0, .2, 1); }
+.gk-bay:first-child { border-left: 0; }
+.gk-bay.is-on { flex-grow: 5.2; }
+.gk .gk-bay__photo { position: absolute; top: 0; left: 50%; width: max(100%, 900px); max-width: none; height: 100%; transform: translateX(-50%) scale(1.06); object-fit: cover; filter: grayscale(1) brightness(.5); transition: filter .6s, transform 1.2s; }
+.gk .gk-bay:hover .gk-bay__photo { filter: grayscale(.3) brightness(.75); }
+.gk .gk-bay.is-on .gk-bay__photo { filter: none; transform: translateX(-50%) scale(1); }
+.gk-bay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 10, 10, .94), rgba(10, 10, 10, .6) 46%, rgba(10, 10, 10, 0) 78%); opacity: .7; transition: opacity .5s; pointer-events: none; }
+.gk-bay.is-on::after { opacity: 1; }
+
+/* closed bay: the whole bay is the button */
+.gk .gk-bay__open, .gk .gk-bay__open:hover, .gk .gk-bay__open:focus { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #FFFFFF; cursor: pointer; transform: none; }
+.gk .gk-bay__open:focus-visible { outline: 3px solid var(--gk-accent); outline-offset: -5px; }
+.gk-bay__label { position: absolute; bottom: 28px; left: 50%; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-family: var(--gk-head); font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: -.02em; text-transform: none; white-space: nowrap; transition: opacity .25s; }
+.gk-bay__plus { position: absolute; top: 24px; left: 50%; width: 44px; height: 44px; margin-left: -22px; border-radius: 3px; background: var(--gk-accent); color: var(--gk-ink); font-family: var(--gk-head); font-weight: 700; font-size: 22px; line-height: 44px; text-align: center; transition: transform .35s, opacity .35s; }
+.gk-bay:hover .gk-bay__plus { transform: rotate(90deg); }
+.gk-bay.is-on .gk-bay__open { pointer-events: none; }
+.gk-bay.is-on .gk-bay__label { opacity: 0; }
+.gk-bay.is-on .gk-bay__plus { opacity: 0; transform: translateY(-70px); }
+
+/* open bay */
+.gk-bay__in { position: absolute; left: max(34px, calc((100vw - 1240px) / 2)); bottom: 44px; z-index: 4; width: min(480px, 46vw); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; visibility: hidden; }
+.gk-bay:not(:first-child) .gk-bay__in { left: 34px; }
+.gk-bay.is-on .gk-bay__in { visibility: visible; }
+.gk .gk-bay__title { font-size: clamp(28px, 3.3vw, 46px); color: #FFFFFF; }
+.gk .gk-bay__text { font-size: 17px; line-height: 1.5; color: #E6E6E6; }
+.gk .gk-bay__checks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+.gk .gk-bay__checks li { margin: 0; padding: 7px 12px; border-radius: 2px; background: rgba(17, 17, 17, .8); font-size: 15px; line-height: 1.2; color: #FFFFFF; }
+.gk .gk-bay__checks li::before { content: "\2713\00a0"; color: var(--gk-accent); font-weight: 700; }
+.gk .gk-bay__tool { position: absolute; right: 5%; top: 130px; z-index: 2; width: min(290px, 22vw); max-width: none; height: auto; opacity: 0; pointer-events: none; filter: drop-shadow(0 20px 22px rgba(0, 0, 0, .5)); }
+.gk-bay__rope { position: absolute; right: calc(5% + min(145px, 11vw)); top: -300px; z-index: 1; width: 3px; height: 470px; background: var(--gk-accent); opacity: 0; }
+.gk .gk-bay.is-on .gk-bay__tool, .gk-bay.is-on .gk-bay__rope { opacity: 1; }
+.gk-bays__timer { position: absolute; left: 0; bottom: 0; z-index: 5; width: 100%; height: 6px; background: var(--gk-accent); transform: scaleX(0); transform-origin: left center; }
+
+@media (max-width: 767px) {
+    .gk-bays { flex-direction: column; height: var(--gk-bays-h, 800px); }
+    .gk-bay { border-left: 0; border-top: 2px solid var(--gk-ink); }
+    .gk-bay.is-on { flex-grow: 8; }
+    .gk .gk-bay__photo, .gk .gk-bay.is-on .gk-bay__photo { left: 0; width: 100%; transform: none; }
+    .gk-bay__label { writing-mode: horizontal-tb; left: 20px; bottom: auto; top: 50%; transform: translateY(-50%); font-size: 17px; }
+    .gk-bay__plus { left: auto; right: 16px; top: 50%; width: 36px; height: 36px; margin: -18px 0 0; line-height: 36px; font-size: 18px; }
+    .gk-bay__in, .gk-bay:not(:first-child) .gk-bay__in { left: 20px; right: 20px; bottom: 24px; width: auto; gap: 12px; }
+    .gk .gk-bay__title { font-size: 28px; }
+    .gk .gk-bay__text { font-size: 16px; }
+    .gk .gk-bay__tool { top: 14px; right: 14px; width: 130px; }
+    .gk-bay__rope { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gk-bay, .gk .gk-bay__photo, .gk-bay::after, .gk-bay__label, .gk-bay__plus { transition: none; }
+}

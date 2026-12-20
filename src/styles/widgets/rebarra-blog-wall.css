@@ -1,0 +1,216 @@
+/* Rebarra Blog: cards one up, one down */
+
+.gk-blog__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--gk-cols, 4), minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 56px;
+}
+
+.gk-blog__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--gk-radius);
+    background: var(--gk-panel);
+}
+
+.gk--panel .gk-blog__card {
+    background: #FFFFFF;
+}
+
+.gk-blog__card:nth-child(even) {
+    margin-top: 64px;
+}
+
+.gk-blog__pic {
+    position: relative;
+    height: 230px;
+    background: var(--gk-ink);
+}
+
+.gk .gk-blog__img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.gk-blog__pic .gk-chip {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+}
+
+.gk-blog__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 290px;
+    padding: 22px 22px 24px;
+}
+
+.gk-blog__date {
+    font-size: 15px;
+    color: #444444;
+}
+
+.gk .gk-blog__title {
+    margin-top: 8px;
+    font-family: var(--gk-head);
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    line-height: 1.28 !important;
+    letter-spacing: -.02em;
+    color: var(--gk-ink);
+}
+
+.gk .gk-blog__title a,
+.gk .gk-blog__title a:hover {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+}
+
+.gk-blog__title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.gk-blog__title a:focus-visible {
+    outline: 3px solid var(--gk-accent-text);
+    outline-offset: 2px;
+}
+
+.gk .gk-blog__text {
+    margin: 10px 0 12px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #444444;
+}
+
+.gk-blog__read {
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--gk-ink);
+}
+
+.gk-blog__card:hover .gk-blog__read {
+    color: var(--gk-accent-text);
+}
+
+.gk-blog__strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 30px;
+    border-radius: var(--gk-radius);
+    background-color: var(--gk-ink);
+    color: #FFFFFF;
+}
+
+.gk-blog__strip strong {
+    font-family: var(--gk-head);
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+
+@media (max-width: 1100px) {
+    .gk-blog__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .gk-blog__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .gk-blog__card:nth-child(even) {
+        margin-top: 0;
+    }
+    .gk-blog__body {
+        min-height: 0;
+    }
+    .gk-blog__strip {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* hover */
+
+.gk-blog__pic {
+    overflow: hidden;
+}
+
+.gk-blog__pic::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--gk-accent) 0 12px, var(--gk-ink) 12px 24px);
+    transform: translateY(100%);
+}
+
+.gk-blog__pic .gk-chip {
+    z-index: 1;
+}
+
+.gk-blog__read {
+    align-self: flex-start;
+    padding: 8px 0;
+    margin-top: auto;
+}
+
+@media (hover: hover) {
+    .gk-blog__card {
+        transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+    }
+    .gk .gk-blog__img {
+        transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+    }
+    .gk-blog__pic::after,
+    .gk-blog__pic .gk-chip {
+        transition: transform .3s;
+    }
+    .gk-blog__read {
+        transition: background-color .25s, padding .25s;
+    }
+    .gk-blog__card:hover,
+    .gk-blog__card:focus-within {
+        transform: translate(-4px, -10px);
+        box-shadow: 10px 10px 0 var(--gk-ink);
+    }
+    .gk .gk-blog__card:hover .gk-blog__img {
+        transform: scale(1.08);
+    }
+    .gk-blog__card:hover .gk-blog__pic::after {
+        transform: none;
+    }
+    .gk-blog__card:hover .gk-blog__pic .gk-chip {
+        transform: translateY(-8px);
+    }
+    .gk-blog__card:hover .gk-blog__read {
+        padding: 8px 14px;
+        background: var(--gk-accent);
+        color: var(--gk-ink);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gk-blog__card,
+    .gk .gk-blog__img,
+    .gk-blog__pic::after,
+    .gk-blog__pic .gk-chip,
+    .gk-blog__read {
+        transition: none;
+    }
+}

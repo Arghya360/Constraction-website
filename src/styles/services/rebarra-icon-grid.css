@@ -1,0 +1,87 @@
+/* Rebarra Icon Grid */
+
+.gk-igrid__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gk-igrid__item {
+    padding: 30px 28px;
+    border-radius: var(--gk-radius);
+    background: var(--gk-panel);
+    color: var(--gk-ink);
+    transition: background-color .3s, color .3s, transform .3s;
+}
+
+.gk--panel .gk-igrid__item {
+    background: #FFFFFF;
+}
+
+.gk--dark .gk-igrid__item {
+    background: #222222;
+    color: #FFFFFF;
+}
+
+.gk-igrid__ico {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+    font-size: 27px;
+    transition: background-color .3s, color .3s, transform .3s;
+}
+
+.gk-igrid__ico svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.gk .gk-igrid__title {
+    margin-top: 20px;
+    font-family: var(--gk-head);
+    font-weight: 700 !important;
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.02em;
+    color: inherit;
+}
+
+.gk .gk-igrid__item p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: inherit;
+    opacity: .88;
+}
+
+@media (hover: hover) {
+    .gk-igrid__item:hover,
+    .gk--dark .gk-igrid__item:hover,
+    .gk--panel .gk-igrid__item:hover {
+        background: var(--gk-accent);
+        color: var(--gk-ink);
+        transform: translateY(-6px);
+    }
+    .gk-igrid__item:hover .gk-igrid__ico {
+        background: var(--gk-ink);
+        color: var(--gk-accent);
+        transform: rotate(-6deg);
+    }
+}
+
+@media (max-width: 1024px) {
+    .gk-igrid__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .gk-igrid__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

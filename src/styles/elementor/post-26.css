@@ -1,0 +1,59 @@
+.elementor-kit-26 {
+    --e-global-color-primary: #111111;
+    --e-global-color-secondary: #C8F031;
+    --e-global-color-text: #555555;
+    --e-global-color-accent: #4A6B00;
+    --e-global-color-kacid01: #C8F031;
+    --e-global-color-kpaper1: #F0F0F0;
+    --e-global-color-kink001: #111111;
+    --e-global-color-kcobal1: #4A6B00;
+    --e-global-typography-primary-font-family: "Unbounded";
+    --e-global-typography-primary-font-size: 36px;
+    --e-global-typography-primary-font-weight: 700;
+    --e-global-typography-secondary-font-family: "Unbounded";
+    --e-global-typography-secondary-font-weight: 700;
+    --e-global-typography-text-font-family: "Inter Tight";
+    --e-global-typography-text-font-weight: 400;
+    --e-global-typography-accent-font-family: "Inter Tight";
+    --e-global-typography-accent-font-weight: 600;
+}
+
+.elementor-section.elementor-section-boxed>.elementor-container {
+    max-width: 1140px;
+}
+
+.e-con {
+    --container-max-width: 1140px;
+}
+
+.elementor-widget:not(:last-child) {
+    --kit-widget-spacing: 20px;
+}
+
+.elementor-element {
+    --widgets-spacing: 20px 20px;
+    --widgets-spacing-row: 20px;
+    --widgets-spacing-column: 20px;
+}
+
+h1.entry-title {
+    display: var(--page-title-display);
+}
+
+@media(max-width:1024px) {
+    .elementor-section.elementor-section-boxed>.elementor-container {
+        max-width: 1024px;
+    }
+    .e-con {
+        --container-max-width: 1024px;
+    }
+}
+
+@media(max-width:767px) {
+    .elementor-section.elementor-section-boxed>.elementor-container {
+        max-width: 767px;
+    }
+    .e-con {
+        --container-max-width: 767px;
+    }
+}

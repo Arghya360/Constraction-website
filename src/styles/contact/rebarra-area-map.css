@@ -1,0 +1,199 @@
+/* Rebarra Area Map */
+
+.gk-area__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.gk-area__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.gk-area__map {
+    position: relative;
+    height: 560px;
+    overflow: hidden;
+    border-radius: var(--gk-radius);
+    background: #1E1E1E linear-gradient(rgba(200, 240, 49, .06) 1px, transparent 1px) 0 0 / 40px 40px;
+}
+
+.gk-area__map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.gk-area__water path {
+    fill: #101A12;
+    stroke: var(--gk-accent);
+    stroke-width: 2;
+}
+
+.gk-area__roads path {
+    fill: none;
+    stroke: #4A4A4A;
+    stroke-width: 5;
+    stroke-dasharray: 16 10;
+}
+
+.gk .gk-area__pin,
+.gk .gk-area__pin:hover,
+.gk .gk-area__pin:focus {
+    position: absolute;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #FFFFFF;
+    font-family: var(--gk-body);
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.gk .gk-area__pin:hover,
+.gk .gk-area__pin:focus {
+    z-index: 5;
+}
+
+.gk-area__pin i {
+    position: absolute;
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+}
+
+.gk-area__pin i::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 13px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gk-accent);
+    box-shadow: 0 0 0 6px rgba(200, 240, 49, .22);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.gk-area__pin span {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    display: block;
+    width: max-content;
+    transform: translateY(-50%);
+    padding: 6px 12px;
+    border-radius: 3px;
+    line-height: 1.2;
+    transition: background-color .2s, color .2s;
+}
+
+.gk-area__pin.is-right span {
+    left: auto;
+    right: 20px;
+    text-align: right;
+}
+
+.gk-area__pin strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.gk-area__pin em {
+    display: none;
+    margin-top: 3px;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.gk-area__pin.is-office i::before {
+    border-radius: 3px;
+    transform: rotate(45deg) scale(1.5);
+}
+
+.gk-area__pin.is-office span {
+    left: 30px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+}
+
+.gk-area__pin.is-office em,
+.gk-area__pin:hover em,
+.gk-area__pin:focus em {
+    display: block;
+}
+
+.gk-area__pin:hover span,
+.gk-area__pin:focus span {
+    background: #FFFFFF;
+    color: var(--gk-ink);
+}
+
+.gk-area__pin:not(.is-office):hover i::before,
+.gk-area__pin:not(.is-office):focus i::before {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 10px rgba(200, 240, 49, .3);
+}
+
+.gk .gk-area__pin:focus-visible span {
+    outline: 3px solid var(--gk-accent);
+}
+
+@media (max-width: 1024px) {
+    .gk-area__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gk-area__map {
+        height: 480px;
+    }
+    .gk-area__pin strong {
+        font-size: 15px;
+    }
+    .gk-area__pin span {
+        padding: 4px 8px;
+        left: 14px;
+    }
+    .gk-area__pin.is-right span {
+        right: 14px;
+    }
+}
+
+/* shift the lake east so the labels have room; on phones a label shows when its pin is tapped */
+
+.gk-area__water path:nth-child(n+2) {
+    transform: translateX(44px);
+}
+
+@media (max-width: 600px) {
+    .gk-area__pin:not(.is-office) span {
+        visibility: hidden;
+    }
+    .gk .gk-area__pin:hover span,
+    .gk .gk-area__pin:focus span {
+        visibility: visible;
+        max-width: 170px;
+    }
+    .gk-area__pin.is-office em {
+        display: none;
+    }
+}

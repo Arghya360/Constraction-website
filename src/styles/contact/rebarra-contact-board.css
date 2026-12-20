@@ -1,0 +1,237 @@
+/* Rebarra Contact Board */
+
+.gk-cboard__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: stretch;
+    padding-top: 26px;
+}
+
+.gk-cboard__media {
+    position: relative;
+    min-height: 560px;
+}
+
+.gk .gk-cboard__photo {
+    position: absolute;
+    inset: 0 0 0 60px;
+    width: calc(100% - 60px);
+    max-width: none;
+    height: 100%;
+    border-radius: var(--gk-radius);
+    object-fit: cover;
+    object-position: 50% 50%;
+}
+
+.gk .gk-cboard__person {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    height: 92%;
+    object-fit: contain;
+    object-position: 0 100%;
+}
+
+.gk-cboard__tag {
+    position: absolute;
+    left: 24px;
+    bottom: 28px;
+    z-index: 5;
+    max-width: 320px;
+    padding: 18px 22px;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: var(--gk-ink);
+    box-shadow: 8px 8px 0 var(--gk-ink);
+}
+
+.gk-cboard__tag strong {
+    display: block;
+    font-family: var(--gk-head);
+    font-size: 18px;
+    letter-spacing: -.02em;
+}
+
+.gk-cboard__tag span {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.gk-cboard__open {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 3px;
+    background: var(--gk-ink);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.gk-cboard__open[hidden] {
+    display: none;
+}
+
+.gk-cboard__open::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #BDBDBD;
+}
+
+.gk-cboard__open.is-open {
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+}
+
+.gk-cboard__open.is-open::before {
+    background: var(--gk-ink);
+}
+
+.gk-cboard__cards {
+    display: grid;
+    gap: 14px;
+}
+
+.gk .gk-cboard__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 24px 26px;
+    border-radius: var(--gk-radius);
+    background: var(--gk-panel);
+    color: var(--gk-ink);
+    text-decoration: none;
+    transition: background-color .25s, color .25s, transform .25s, box-shadow .25s;
+}
+
+.gk--panel .gk-cboard__card {
+    background: #FFFFFF;
+}
+
+.gk-cboard__ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 4px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+    font-size: 28px;
+    transition: background-color .25s, color .25s;
+}
+
+.gk-cboard__ico svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.gk-cboard__txt {
+    flex: 1;
+    min-width: 0;
+}
+
+.gk-cboard__txt em {
+    display: block;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.gk-cboard__txt strong {
+    display: block;
+    margin: 3px 0;
+    font-family: var(--gk-head);
+    font-size: clamp(18px, 1.75vw, 24px);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+
+.gk-cboard__txt>span {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.gk-cboard__go {
+    font-size: 26px;
+    font-style: normal;
+    transition: transform .25s;
+}
+
+@media (hover: hover) {
+    .gk a.gk-cboard__card:hover {
+        background: var(--gk-ink);
+        color: #FFFFFF;
+        transform: translateX(8px);
+    }
+    .gk a.gk-cboard__card:hover .gk-cboard__go {
+        transform: translateX(6px);
+        color: var(--gk-accent);
+    }
+}
+
+@media (max-width: 1024px) {
+    .gk-cboard__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .gk-cboard__media {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+    .gk-cboard__media {
+        min-height: 420px;
+    }
+    .gk .gk-cboard__photo {
+        left: 24px;
+        width: calc(100% - 24px);
+    }
+    .gk-cboard__tag {
+        left: 0;
+        bottom: 18px;
+        max-width: 270px;
+        padding: 14px 18px;
+    }
+    .gk .gk-cboard__card {
+        gap: 16px;
+        padding: 18px;
+    }
+    .gk-cboard__ico {
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+    .gk-cboard__go {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gk .gk-cboard__card,
+    .gk-cboard__go {
+        transition: none;
+    }
+}
+
+.gk .gk-cboard__media:not(:has(.gk-cboard__person)) .gk-cboard__photo {
+    left: 0;
+    width: 100%;
+}

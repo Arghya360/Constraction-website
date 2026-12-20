@@ -1,0 +1,740 @@
+.gk-quote {
+    overflow: clip;
+}
+
+.gk-quote__plan {
+    position: absolute;
+    left: 40px;
+    bottom: 30px;
+    color: #FFFFFF;
+    opacity: .12;
+    pointer-events: none;
+    max-width: 45%;
+    height: auto;
+}
+
+.gk-quote__plan .gk-quote__plan-win {
+    stroke: var(--gk-accent);
+}
+
+.gk--light .gk-quote__plan,
+.gk--panel .gk-quote__plan,
+.gk--accent .gk-quote__plan {
+    color: var(--gk-ink);
+    opacity: .06;
+}
+
+.gk-quote__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    align-items: start;
+}
+
+.gk-quote__info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.gk-quote__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gk-quote__steps li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px;
+    border-radius: var(--gk-radius);
+    border: 1px solid var(--gk-line-dark);
+}
+
+.gk--light .gk-quote__steps li,
+.gk--panel .gk-quote__steps li {
+    color: #FFFFFF;
+}
+
+.gk-quote__n {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+    font-family: var(--gk-head);
+    font-weight: 700;
+}
+
+.gk-quote__steps strong {
+    display: block;
+}
+
+.gk-quote__steps span:not(.gk-quote__n) {
+    font-size: 14px;
+    color: var(--gk-muted-dark);
+}
+
+.gk-quote__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.gk-quote__contacts a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid var(--gk-accent);
+}
+
+.gk-quote__card-wrap {
+    position: relative;
+}
+
+.gk .gk-quote__cut {
+    right: -24px;
+    top: -90px;
+    width: 224px;
+    height: 172px;
+}
+
+.gk-quote__card {
+    position: relative;
+    padding: 40px;
+    border-radius: var(--gk-radius);
+    background: #FFFFFF;
+    color: var(--gk-ink);
+}
+
+.gk-quote__card-title {
+    margin-bottom: 20px !important;
+    font-family: var(--gk-head);
+    font-weight: 700;
+    font-size: 22px;
+}
+
+/* Contact Form 7 inside the card: radio groups as pill buttons */
+
+.gk-quote .wpcf7-radio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.gk-quote .wpcf7-radio .wpcf7-list-item {
+    margin: 0;
+}
+
+.gk-quote .wpcf7-radio label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.gk-quote .wpcf7-radio input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.gk-quote .wpcf7-radio .wpcf7-list-item-label {
+    display: inline-block;
+    padding: 11px 14px;
+    border: 1px solid var(--gk-line);
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color .15s, color .15s, border-color .15s;
+}
+
+.gk-quote .wpcf7-radio label:hover .wpcf7-list-item-label {
+    border-color: var(--gk-ink);
+}
+
+.gk-quote .wpcf7-radio input:checked+.wpcf7-list-item-label {
+    background: var(--gk-ink);
+    border-color: var(--gk-ink);
+    color: var(--gk-accent);
+}
+
+.gk-quote .wpcf7-radio input:focus-visible+.wpcf7-list-item-label {
+    outline: 2px solid var(--gk-accent-text);
+    outline-offset: 2px;
+}
+
+.gk-quote .gk-budget .wpcf7-radio input:checked+.wpcf7-list-item-label {
+    background: var(--gk-accent);
+    border-color: var(--gk-accent);
+    color: var(--gk-ink);
+}
+
+.gk-quote .wpcf7 input[type="submit"] {
+    background: var(--gk-ink);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 2px;
+    padding: 17px 28px;
+    font-family: var(--gk-body);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.gk-quote .wpcf7 input[type="submit"]:hover {
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+}
+
+@media (max-width: 1024px) {
+    .gk-quote__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 110px;
+    }
+    .gk-quote__plan {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .gk-quote__card {
+        padding: 24px 18px;
+    }
+    .gk .gk-quote__cut {
+        right: -8px;
+        width: 150px;
+        height: 116px;
+        top: -70px;
+    }
+}
+
+/* light backgrounds (white / light grey / accent) */
+
+.gk--light .gk-quote__card,
+.gk--panel .gk-quote__card,
+.gk--accent .gk-quote__card {
+    border: 1px solid var(--gk-line);
+    box-shadow: 0 40px 70px -48px rgba(17, 17, 17, .45);
+}
+
+.gk--light .gk-quote__contacts a,
+.gk--panel .gk-quote__contacts a {
+    border-bottom-color: var(--gk-accent-text);
+}
+
+.gk--light .gk-quote__contacts,
+.gk--panel .gk-quote__contacts {
+    color: var(--gk-ink);
+}
+
+.gk--accent .gk-quote__steps li {
+    color: #FFFFFF;
+}
+
+.gk--light .gk-quote__plan .gk-quote__plan-win,
+.gk--panel .gk-quote__plan .gk-quote__plan-win {
+    stroke: var(--gk-accent-text);
+}
+
+/* ---- icons, choice tiles, send button, sticky side ---- */
+
+@media (min-width: 1025px) {
+    .gk-quote__info {
+        position: sticky;
+        top: 120px;
+        align-self: start;
+    }
+}
+
+.gk-quote__steps li {
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, background-color .3s;
+}
+
+.gk-quote__steps li>div {
+    flex: 1;
+}
+
+.gk-quote__sico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    color: var(--gk-accent);
+}
+
+.gk .gk-quote__steps .gk-quote__sico {
+    font-size: 24px;
+    color: var(--gk-accent);
+}
+
+.gk-quote__sico svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.gk-quote__contacts {
+    gap: 12px;
+}
+
+.gk .gk-quote__contacts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 8px;
+    border: 0;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: var(--gk-ink);
+    font-size: 16px;
+    font-weight: 700;
+    transition: background-color .2s, color .2s;
+}
+
+.gk .gk-quote__contacts a:hover {
+    background: var(--gk-ink);
+    color: #FFFFFF;
+}
+
+.gk-quote__cico {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+    font-size: 16px;
+}
+
+.gk-quote__cico svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.gk-quote__prog {
+    height: 12px;
+    margin: -4px 0 26px;
+    border-radius: 2px;
+    background: var(--gk-panel);
+    overflow: hidden;
+}
+
+.gk-quote__prog i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: repeating-linear-gradient(-45deg, var(--gk-accent) 0 10px, var(--gk-ink) 10px 20px);
+    transition: width .4s;
+}
+
+.gk .gk-quote__card-title {
+    max-width: 70%;
+    font-size: 24px;
+}
+
+.gk-quote .rebarra-inquiry__field,
+.gk-quote .rebarra-inquiry__field>p {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--gk-ink);
+}
+
+.gk-quote .wpcf7-radio {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.gk-quote .wpcf7-radio .wpcf7-list-item,
+.gk-quote .wpcf7-radio label {
+    height: 100%;
+}
+
+.gk-quote .wpcf7-radio .wpcf7-list-item-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    min-height: 104px;
+    padding: 14px 6px;
+    border: 2px solid var(--gk-line);
+    border-radius: var(--gk-radius);
+    background: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: none;
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.gk-quote__opt {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.gk-quote__opt svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.gk-quote .wpcf7-radio label:hover .wpcf7-list-item-label {
+    transform: translateY(-3px);
+    border-color: var(--gk-ink);
+}
+
+.gk-quote .wpcf7-radio input:checked+.wpcf7-list-item-label,
+.gk-quote .gk-budget .wpcf7-radio input:checked+.wpcf7-list-item-label {
+    background: var(--gk-accent);
+    border-color: var(--gk-ink);
+    color: var(--gk-ink);
+    box-shadow: 4px 4px 0 var(--gk-ink);
+    transform: translate(-2px, -2px);
+}
+
+.gk-quote .wpcf7-radio input:checked+.wpcf7-list-item-label::after {
+    content: "\2713";
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 0 4px 0 4px;
+    background: var(--gk-ink);
+    color: var(--gk-accent);
+    font-size: 14px;
+}
+
+/* budget: five bars, filled up to the choice */
+
+.gk-quote .gk-budget .wpcf7-radio .wpcf7-list-item-label {
+    --b2: #CFCFCF;
+    --b3: #CFCFCF;
+    --b4: #CFCFCF;
+    --b5: #CFCFCF;
+    min-height: 92px;
+}
+
+.gk-quote .gk-budget .wpcf7-list-item:nth-child(n+2) .wpcf7-list-item-label {
+    --b2: currentColor;
+}
+
+.gk-quote .gk-budget .wpcf7-list-item:nth-child(n+3) .wpcf7-list-item-label {
+    --b3: currentColor;
+}
+
+.gk-quote .gk-budget .wpcf7-list-item:nth-child(n+4) .wpcf7-list-item-label {
+    --b4: currentColor;
+}
+
+.gk-quote .gk-budget .wpcf7-list-item:nth-child(n+5) .wpcf7-list-item-label {
+    --b5: currentColor;
+}
+
+.gk-quote .gk-budget .wpcf7-list-item-label::before {
+    content: "";
+    width: 46px;
+    height: 28px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 6px 8px, linear-gradient(var(--b2), var(--b2)) 10px 100% / 6px 13px, linear-gradient(var(--b3), var(--b3)) 20px 100% / 6px 18px, linear-gradient(var(--b4), var(--b4)) 30px 100% / 6px 23px, linear-gradient(var(--b5), var(--b5)) 40px 100% / 6px 28px;
+    background-repeat: no-repeat;
+}
+
+/* fields */
+
+.gk-quote .wpcf7 input[type="text"],
+.gk-quote .wpcf7 input[type="email"],
+.gk-quote .wpcf7 input[type="date"],
+.gk-quote .wpcf7 textarea {
+    border: 2px solid transparent;
+    border-radius: 3px;
+    background-color: var(--gk-panel);
+    background-repeat: no-repeat;
+    background-position: 16px 16px;
+    background-size: 20px;
+    transition: border-color .2s, background-color .2s;
+}
+
+.gk-quote .wpcf7 input[type="text"],
+.gk-quote .wpcf7 input[type="email"],
+.gk-quote .wpcf7 textarea {
+    padding-left: 48px !important;
+}
+
+.gk-quote .wpcf7 input[name="project-location"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z'/%3E%3Ccircle cx='12' cy='9' r='2.5'/%3E%3C/svg%3E");
+}
+
+.gk-quote .wpcf7 input[name="your-name"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E");
+}
+
+.gk-quote .wpcf7 input[type="email"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 7 9-7'/%3E%3C/svg%3E");
+}
+
+.gk-quote .wpcf7 textarea {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-5L16 4l4 4L9 19l-5 1z'/%3E%3Cpath d='M13 7l4 4'/%3E%3C/svg%3E");
+}
+
+.gk-quote .wpcf7 input:hover,
+.gk-quote .wpcf7 textarea:hover {
+    border-color: var(--gk-line);
+}
+
+.gk-quote .wpcf7 input:focus,
+.gk-quote .wpcf7 textarea:focus {
+    border-color: var(--gk-ink) !important;
+    background-color: #FFFFFF;
+    outline: none;
+    box-shadow: 0 0 0 4px var(--gk-accent);
+}
+
+/* send */
+
+.gk-quote .rebarra-inquiry__foot {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.gk-quote .rebarra-inquiry__foot>p {
+    margin: 0;
+}
+
+.gk-quote .rebarra-inquiry__note {
+    order: 2;
+    font-size: 15px;
+    text-align: center;
+}
+
+.gk-quote__send {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--gk-ink);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.gk-quote .wpcf7 .gk-quote__send input[type="submit"] {
+    display: block;
+    width: 100%;
+    min-height: 72px;
+    margin: 0;
+    padding: 16px 84px 16px 28px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    box-shadow: none;
+    color: #FFFFFF;
+    font-family: var(--gk-head);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+    transform: none;
+}
+
+.gk-quote .wpcf7 .gk-quote__send input[type="submit"]:hover {
+    background: transparent;
+    color: var(--gk-ink);
+}
+
+.gk-quote__send::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gk-accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .4s cubic-bezier(.7, 0, .2, 1);
+}
+
+.gk-quote__send input {
+    position: relative;
+    z-index: 1;
+}
+
+.gk-quote__send .gk-quote__plane {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    border-radius: 3px;
+    background: var(--gk-accent);
+    color: var(--gk-ink);
+    font-size: 19px;
+    pointer-events: none;
+    transition: background-color .3s, color .3s, transform .3s;
+}
+
+.gk-quote__plane svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.gk-quote__send:focus-within {
+    outline: 3px solid var(--gk-accent-text);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .gk-quote__steps li:hover {
+        transform: translateX(8px);
+    }
+    .gk-quote__send:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--gk-ink);
+    }
+    .gk-quote__send:hover::before {
+        transform: none;
+    }
+    .gk-quote__send:hover .gk-quote__plane {
+        background: var(--gk-ink);
+        color: var(--gk-accent);
+        transform: translateX(4px) rotate(-8deg);
+    }
+}
+
+.gk .gk-quote__trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+    margin: 24px 0 0;
+    padding: 20px 0 0;
+    border-top: 2px dashed var(--gk-line);
+    list-style: none;
+}
+
+.gk .gk-quote__trust li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.gk-quote__tico {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 3px;
+    background: var(--gk-ink);
+    color: var(--gk-accent);
+    font-size: 15px;
+}
+
+.gk-quote__tico svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+@media (max-width: 767px) {
+    .gk-quote .wpcf7-radio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gk-quote .wpcf7-radio .wpcf7-list-item-label,
+    .gk-quote .gk-budget .wpcf7-radio .wpcf7-list-item-label {
+        min-height: 88px;
+    }
+    .gk-quote .wpcf7 .gk-quote__send input[type="submit"] {
+        padding-left: 20px;
+        font-size: 17px;
+    }
+    .gk-quote__contacts {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gk-quote__send,
+    .gk-quote__send::before,
+    .gk-quote__plane,
+    .gk-quote__steps li,
+    .gk-quote__prog i,
+    .gk-quote .wpcf7-radio .wpcf7-list-item-label {
+        transition: none;
+    }
+}
+
+.gk-quote .wpcf7 .gk-quote__send input[type="submit"],
+.gk-quote .wpcf7 .gk-quote__send input[type="submit"]:hover,
+.gk-quote .wpcf7 .gk-quote__send input[type="submit"]:focus {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.gk-quote .wpcf7 .gk-quote__send input[type="submit"] {
+    color: #FFFFFF !important;
+    transition: color .25s;
+}
+
+@media (hover: hover) {
+    .gk-quote .wpcf7 .gk-quote__send:hover input[type="submit"] {
+        color: var(--gk-ink) !important;
+    }
+}
+
+.gk-quote .rebarra-inquiry__note {
+    width: 100%;
+    max-width: none;
+}
+
+@media (max-width: 767px) {
+    .gk-quote .wpcf7-radio .wpcf7-list-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+.gk-quote .wpcf7 input[type="text"]:not([name="project-location"]):not([name="your-name"]) {
+    padding-left: 18px !important;
+}

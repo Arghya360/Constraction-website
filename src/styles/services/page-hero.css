@@ -1,0 +1,1008 @@
+/* ==========================================================================
+   MT - Page Hero & Breadcrumb (inner pages): lavender band, drifting violet/cyan glows,
+   breadcrumb pills on a gradient path, big title, orbit visual with icon satellites.
+   ========================================================================== */
+
+.mtfe-ph {
+    --ph-ink: #111111;
+    --ph-muted: #555555;
+    --ph-line: #DDDDDD;
+    --ph-violet: #111111;
+    --ph-cyan: #C8F031;
+    --ph-grad: #111111;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(56px, 7vw, 96px) 20px clamp(52px, 6vw, 84px);
+    background: linear-gradient(180deg, #F0F0F0 0%, #FFFFFF 100%);
+    color: var(--ph-ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+}
+
+.mtfe-ph::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(rgba(17, 17, 17, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(80% 90% at 70% 40%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(80% 90% at 70% 40%, #000 20%, transparent 75%);
+}
+
+.mtfe-ph::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #D9D1FF 30%, #A8EEFA 70%, transparent);
+}
+
+.mtfe-ph .mtfe-ph__glow {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.mtfe-ph .mtfe-ph__glow--a {
+    top: -120px;
+    left: -80px;
+    width: 460px;
+    height: 380px;
+    background: #CBBDFF;
+    animation: mtfe-ph-a 9s ease-in-out infinite;
+}
+
+.mtfe-ph .mtfe-ph__glow--b {
+    bottom: -160px;
+    right: -60px;
+    width: 520px;
+    height: 420px;
+    background: #A8EEFA;
+    animation: mtfe-ph-b 11s ease-in-out infinite;
+}
+
+@keyframes mtfe-ph-a {
+    50% {
+        transform: translate(90px, 50px) scale(1.12);
+    }
+}
+
+@keyframes mtfe-ph-b {
+    50% {
+        transform: translate(-80px, -40px) scale(0.92);
+    }
+}
+
+.mtfe-ph .mtfe-ph__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    align-items: center;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* breadcrumb: linked pills on a gradient path */
+
+.mtfe-ph .mtfe-ph__crumbs ol {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 30px;
+    margin: 0 0 26px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 0 0 1px var(--ph-line), 0 14px 30px -22px rgba(17, 17, 17, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    list-style: none;
+}
+
+body .mtfe-ph .mtfe-ph__crumb {
+    position: relative;
+    margin: 0;
+}
+
+.mtfe-ph .mtfe-ph__crumb:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -24px;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ph-grad);
+    transform-origin: 0 50%;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mtfe-ph .mtfe-ph__crumb:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -26px;
+    width: 6px;
+    height: 6px;
+    margin-top: -2px;
+    border-top: 2px solid var(--ph-cyan);
+    border-right: 2px solid var(--ph-cyan);
+    transform: rotate(45deg);
+}
+
+.mtfe-ph .mtfe-ph__crumb:nth-child(1)::after {
+    transition-delay: 0.3s;
+}
+
+.mtfe-ph .mtfe-ph__crumb:nth-child(2)::after {
+    transition-delay: 0.45s;
+}
+
+.mtfe-ph .mtfe-ph__crumb:nth-child(3)::after {
+    transition-delay: 0.6s;
+}
+
+.is-reveal-ready:not(.is-inview) .mtfe-ph__crumb::after {
+    transform: scaleX(0);
+}
+
+.mtfe-ph .mtfe-ph__crumb a,
+.mtfe-ph .mtfe-ph__crumb a:visited,
+.mtfe-ph .mtfe-ph__crumb>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--ph-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mtfe-ph .mtfe-ph__crumb a:hover {
+    background: #EEF2FC;
+    color: var(--ph-violet);
+}
+
+.mtfe-ph .mtfe-ph__home {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: -4px 0 -4px -6px;
+    border-radius: 50%;
+    background: var(--ph-grad);
+    color: #FFFFFF;
+}
+
+.mtfe-ph .mtfe-ph__home svg {
+    width: 13px;
+    height: 13px;
+}
+
+.mtfe-ph .mtfe-ph__crumb.is-current>span {
+    background: var(--ph-ink);
+    color: #FFFFFF;
+    box-shadow: 0 10px 22px -12px rgba(17, 17, 17, 0.7);
+}
+
+.mtfe-ph .mtfe-ph__live {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #E2F79A;
+}
+
+.mtfe-ph .mtfe-ph__live::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #E2F79A;
+    animation: mtfe-ph-ping 1.8s ease-out infinite;
+}
+
+@keyframes mtfe-ph-ping {
+    0% {
+        transform: scale(0.5);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+body .mtfe-ph .mtfe-ph__over {
+    margin: 0 0 12px;
+    color: var(--ph-violet);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+body .mtfe-ph .mtfe-ph__title {
+    margin: 0;
+    max-width: 18ch;
+    color: var(--ph-ink);
+    font-family: "Unbounded", "Inter Tight", sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 5.4vw, 76px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.045em;
+}
+
+.mtfe-ph .mtfe-ph__grad {
+    background: #111111;
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: mtfe-ph-flow 6s linear infinite;
+    padding-bottom: 0.08em;
+}
+
+@keyframes mtfe-ph-flow {
+    to {
+        background-position: -220% 0;
+    }
+}
+
+.mtfe-ph .mtfe-ph__sub {
+    max-width: 620px;
+    margin: 20px 0 0;
+    color: var(--ph-muted);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* orbit visual */
+
+.mtfe-ph .mtfe-ph__orbit {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-right: 20px;
+}
+
+.mtfe-ph .mtfe-ph__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(17, 17, 17, 0.28);
+    transform: translate(-50%, -50%);
+}
+
+.mtfe-ph .mtfe-ph__ring--1 {
+    width: 300px;
+    height: 300px;
+    animation: mtfe-ph-spin 40s linear infinite;
+}
+
+.mtfe-ph .mtfe-ph__ring--2 {
+    width: 210px;
+    height: 210px;
+    border-style: solid;
+    border-color: rgba(200, 240, 49, 0.25);
+}
+
+.mtfe-ph .mtfe-ph__ring--3 {
+    width: 130px;
+    height: 130px;
+    border: 0;
+    background: radial-gradient(circle, rgba(17, 17, 17, 0.16), transparent 70%);
+}
+
+@keyframes mtfe-ph-spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.mtfe-ph .mtfe-ph__core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 118px;
+    height: 118px;
+    border-radius: 34px;
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 1px var(--ph-line), 0 24px 50px -24px rgba(17, 17, 17, 0.55);
+    transform: translate(-50%, -50%) rotate(-6deg);
+    text-align: center;
+}
+
+.mtfe-ph .mtfe-ph__core small {
+    color: var(--ph-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mtfe-ph .mtfe-ph__core b {
+    font-family: "Unbounded", sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    background: var(--ph-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.mtfe-ph .mtfe-ph__core em {
+    max-width: 100px;
+    overflow: hidden;
+    color: var(--ph-ink);
+    font-size: 11.5px;
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mtfe-ph .mtfe-ph__sat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    animation: mtfe-ph-orbit 18s linear infinite;
+}
+
+.mtfe-ph .mtfe-ph__sat>span {
+    position: absolute;
+    top: -22px;
+    left: 128px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--ph-violet);
+    box-shadow: inset 0 0 0 1px var(--ph-line), 0 14px 28px -16px rgba(17, 17, 17, 0.5);
+    animation: mtfe-ph-counter 18s linear infinite;
+}
+
+.mtfe-ph .mtfe-ph__sat svg {
+    width: 20px;
+    height: 20px;
+}
+
+.mtfe-ph .mtfe-ph__sat--2 {
+    animation-delay: -4.5s;
+}
+
+.mtfe-ph .mtfe-ph__sat--2>span {
+    animation-delay: -4.5s;
+    color: var(--ph-cyan);
+}
+
+.mtfe-ph .mtfe-ph__sat--3 {
+    animation-delay: -9s;
+}
+
+.mtfe-ph .mtfe-ph__sat--3>span {
+    animation-delay: -9s;
+}
+
+.mtfe-ph .mtfe-ph__sat--4 {
+    animation-delay: -13.5s;
+}
+
+.mtfe-ph .mtfe-ph__sat--4>span {
+    animation-delay: -13.5s;
+    color: var(--ph-cyan);
+}
+
+.mtfe-ph .mtfe-ph__sat--2 .mtfe-icon__draw,
+.mtfe-ph .mtfe-ph__sat--4 .mtfe-icon__draw {
+    stroke: var(--ph-cyan);
+}
+
+@keyframes mtfe-ph-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes mtfe-ph-counter {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@media (max-width: 1024px) {
+    .mtfe-ph .mtfe-ph__inner {
+        grid-template-columns: 1fr;
+    }
+    .mtfe-ph .mtfe-ph__orbit {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .mtfe-ph .mtfe-ph__crumbs ol {
+        gap: 6px 22px;
+        border-radius: 22px;
+    }
+    .mtfe-ph .mtfe-ph__crumb a,
+    .mtfe-ph .mtfe-ph__crumb>span {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+    .mtfe-ph .mtfe-ph__crumb:not(:last-child)::after {
+        right: -18px;
+        width: 12px;
+    }
+    .mtfe-ph .mtfe-ph__crumb:not(:last-child)::before {
+        right: -20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mtfe-ph .mtfe-ph__glow,
+    .mtfe-ph .mtfe-ph__grad,
+    .mtfe-ph .mtfe-ph__ring--1,
+    .mtfe-ph .mtfe-ph__sat,
+    .mtfe-ph .mtfe-ph__sat>span,
+    .mtfe-ph .mtfe-ph__live::after {
+        animation: none;
+    }
+}
+
+/* v1.2: gradient word keeps the title size; a more compact band */
+
+body .mtfe-ph .mtfe-ph__title span {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+
+.mtfe-ph {
+    padding-top: clamp(40px, 4.5vw, 64px);
+    padding-bottom: clamp(40px, 4.5vw, 60px);
+}
+
+.mtfe-ph .mtfe-ph__orbit {
+    width: 240px;
+    height: 240px;
+}
+
+.mtfe-ph .mtfe-ph__ring--1 {
+    width: 240px;
+    height: 240px;
+}
+
+.mtfe-ph .mtfe-ph__ring--2 {
+    width: 170px;
+    height: 170px;
+}
+
+.mtfe-ph .mtfe-ph__ring--3 {
+    width: 110px;
+    height: 110px;
+}
+
+.mtfe-ph .mtfe-ph__core {
+    width: 104px;
+    height: 104px;
+    border-radius: 30px;
+}
+
+.mtfe-ph .mtfe-ph__core b {
+    font-size: 30px;
+}
+
+.mtfe-ph .mtfe-ph__sat>span {
+    top: -20px;
+    left: 100px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   v1.3 dark band: deep navy, white title and breadcrumb, a subtle violet glow (no cyan)
+   ========================================================================== */
+
+.mtfe-ph {
+    --ph-ink: #FFFFFF;
+    --ph-muted: #B9B4DA;
+    --ph-line: rgba(255, 255, 255, 0.14);
+    --ph-grad: linear-gradient(110deg, #8EA6F0 0%, #3A5BD9 100%);
+    background: #100D2B;
+    color: #FFFFFF;
+}
+
+.mtfe-ph::before {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+
+.mtfe-ph::after {
+    background: linear-gradient(90deg, transparent, rgba(142, 166, 240, 0.45) 50%, transparent);
+}
+
+.mtfe-ph .mtfe-ph__glow--a {
+    background: #111111;
+    opacity: 0.45;
+}
+
+.mtfe-ph .mtfe-ph__glow--b {
+    background: #1A1A1A;
+    opacity: 0.5;
+}
+
+.mtfe-ph .mtfe-ph__crumbs ol {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.mtfe-ph .mtfe-ph__crumb a,
+.mtfe-ph .mtfe-ph__crumb a:visited {
+    color: #CFCBEA;
+}
+
+.mtfe-ph .mtfe-ph__crumb a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+}
+
+.mtfe-ph .mtfe-ph__home {
+    background: #111111;
+}
+
+.mtfe-ph .mtfe-ph__crumb:not(:last-child)::after {
+    background: linear-gradient(90deg, rgba(142, 166, 240, 0.4), #8EA6F0);
+}
+
+.mtfe-ph .mtfe-ph__crumb:not(:last-child)::before {
+    border-color: #8EA6F0;
+}
+
+.mtfe-ph .mtfe-ph__crumb.is-current>span {
+    background: #FFFFFF;
+    color: #100D2B;
+    box-shadow: none;
+}
+
+.mtfe-ph .mtfe-ph__live {
+    background: #111111;
+}
+
+.mtfe-ph .mtfe-ph__live::after {
+    border-color: #111111;
+}
+
+body .mtfe-ph .mtfe-ph__over {
+    color: #8EA6F0;
+}
+
+body .mtfe-ph .mtfe-ph__title {
+    color: #FFFFFF;
+}
+
+.mtfe-ph .mtfe-ph__grad {
+    background: linear-gradient(100deg, #C9B8FF 0%, #5C7BE3 50%, #C9B8FF 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.mtfe-ph .mtfe-ph__sub {
+    color: #B9B4DA;
+}
+
+.mtfe-ph .mtfe-ph__ring {
+    border-color: rgba(142, 166, 240, 0.3);
+}
+
+.mtfe-ph .mtfe-ph__ring--2 {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mtfe-ph .mtfe-ph__ring--3 {
+    background: radial-gradient(circle, rgba(17, 17, 17, 0.35), transparent 70%);
+}
+
+.mtfe-ph .mtfe-ph__core {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.mtfe-ph .mtfe-ph__core small {
+    color: #B9B4DA;
+}
+
+.mtfe-ph .mtfe-ph__core b {
+    background: linear-gradient(110deg, #FFFFFF, #8EA6F0);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.mtfe-ph .mtfe-ph__core em {
+    color: #FFFFFF;
+}
+
+.mtfe-ph .mtfe-ph__sat>span {
+    background: #1D1946;
+    color: #C9B8FF;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.mtfe-ph .mtfe-ph__sat .mtfe-icon__draw,
+.mtfe-ph .mtfe-ph__sat--2 .mtfe-icon__draw,
+.mtfe-ph .mtfe-ph__sat--4 .mtfe-icon__draw {
+    stroke: #C9B8FF;
+}
+
+/* ==========================================================================
+   v1.4 compact and centred: no orbit, smaller title, breadcrumb under the title, crisper contrast
+   ========================================================================== */
+
+.mtfe-ph {
+    padding: clamp(36px, 4vw, 52px) 20px clamp(34px, 3.6vw, 46px);
+    background: #0B0920;
+}
+
+.mtfe-ph::before {
+    -webkit-mask-image: radial-gradient(60% 100% at 50% 50%, #000 10%, transparent 80%);
+    mask-image: radial-gradient(60% 100% at 50% 50%, #000 10%, transparent 80%);
+}
+
+.mtfe-ph .mtfe-ph__glow--a {
+    top: -140px;
+    left: 50%;
+    width: 520px;
+    height: 260px;
+    margin-left: -260px;
+    opacity: 0.35;
+    animation: none;
+}
+
+.mtfe-ph .mtfe-ph__glow--b {
+    display: none;
+}
+
+.mtfe-ph .mtfe-ph__orbit {
+    display: none;
+}
+
+.mtfe-ph .mtfe-ph__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+}
+
+.mtfe-ph .mtfe-ph__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body .mtfe-ph .mtfe-ph__over {
+    order: 1;
+    margin: 0 0 8px;
+}
+
+body .mtfe-ph .mtfe-ph__title {
+    order: 2;
+    max-width: 22ch;
+    font-size: clamp(30px, 3.4vw, 46px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.035em;
+}
+
+.mtfe-ph .mtfe-ph__sub {
+    order: 3;
+    max-width: 560px;
+    margin: 10px auto 0;
+    font-size: 16px;
+    color: #D6D2F0;
+}
+
+.mtfe-ph .mtfe-ph__crumbs {
+    order: 4;
+}
+
+.mtfe-ph .mtfe-ph__crumbs ol {
+    margin: 18px 0 0;
+    padding: 4px;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.mtfe-ph .mtfe-ph__crumb a,
+.mtfe-ph .mtfe-ph__crumb a:visited,
+.mtfe-ph .mtfe-ph__crumb>span {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.mtfe-ph .mtfe-ph__crumb a,
+.mtfe-ph .mtfe-ph__crumb a:visited {
+    color: #FFFFFF;
+}
+
+.mtfe-ph .mtfe-ph__home {
+    width: 20px;
+    height: 20px;
+}
+
+.mtfe-ph .mtfe-ph__home svg {
+    width: 11px;
+    height: 11px;
+}
+
+.mtfe-ph .mtfe-ph__crumb:not(:last-child)::after {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.mtfe-ph .mtfe-ph__crumb:not(:last-child)::before {
+    border-color: #FFFFFF;
+}
+
+.mtfe-ph .mtfe-ph__grad {
+    background: linear-gradient(100deg, #AFC0F2 0%, #5C7BE3 50%, #AFC0F2 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* v1.5: left aligned */
+
+.mtfe-ph .mtfe-ph__inner {
+    justify-items: start;
+    text-align: left;
+}
+
+.mtfe-ph .mtfe-ph__copy {
+    align-items: flex-start;
+}
+
+.mtfe-ph .mtfe-ph__sub {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.mtfe-ph .mtfe-ph__crumbs ol {
+    justify-content: flex-start;
+}
+
+.mtfe-ph .mtfe-ph__glow--a {
+    left: 6%;
+    margin-left: 0;
+}
+
+.mtfe-ph::before {
+    -webkit-mask-image: radial-gradient(60% 100% at 20% 50%, #000 10%, transparent 80%);
+    mask-image: radial-gradient(60% 100% at 20% 50%, #000 10%, transparent 80%);
+}
+
+/* ==========================================================================
+   Inner pages typography (v1.6): same heading style as the homepages. This file loads on every view that uses
+   the default header (pages, posts, services, team, portfolio, archives), so the rules apply only there.
+   Headings: Unbounded 800 with tight tracking; body copy stays Inter.
+   ========================================================================== */
+
+body #rebarra-site-content h1,
+body #rebarra-site-content h2,
+body #rebarra-site-content .elementor-heading-title,
+body #rebarra-site-content .mtfe-dual-header-text {
+    font-family: "Unbounded", "Inter Tight", sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.035em !important;
+}
+
+body #rebarra-site-content h3,
+body #rebarra-site-content h4,
+body #rebarra-site-content h5,
+body #rebarra-site-content .mtfe-rebarra-our-team__name {
+    font-family: "Unbounded", "Inter Tight", sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+}
+
+body #rebarra-site-content h6 {
+    font-family: "Unbounded", "Inter Tight", sans-serif;
+    font-weight: 700;
+}
+
+body #rebarra-site-content h1 span,
+body #rebarra-site-content h2 span,
+body #rebarra-site-content h3 span {
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+
+/* @sash:start */
+
+/* ==========================================================================
+   Rebarra: simple, clean title band. Plain light ground, small breadcrumb with chevrons, big title, subtitle.
+   ========================================================================== */
+
+body .mtfe-ph.is-sash {
+    --ph-ink: #111111;
+    --ph-royal: #111111;
+    --ph-coral: #C8F031;
+    --ph-muted: #555555;
+    padding: clamp(48px, 5.5vw, 80px) 30px clamp(44px, 5vw, 72px);
+    background: #F0F0F0;
+    color: var(--ph-ink);
+    font-family: "Inter Tight", system-ui, sans-serif;
+    border-bottom: 1px solid #E3E7EE;
+}
+
+body .mtfe-ph.is-sash::before,
+body .mtfe-ph.is-sash::after,
+body .mtfe-ph.is-sash .mtfe-ph__glow,
+body .mtfe-ph.is-sash .mtfe-ph__orbit,
+body .mtfe-ph.is-sash .mtfe-ph__sash,
+body .mtfe-ph.is-sash .mtfe-ph__ghost {
+    display: none;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__inner {
+    position: relative;
+    display: block;
+    max-width: 1320px;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__copy {
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumbs {
+    order: -2;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__over {
+    order: -1;
+}
+
+/* breadcrumb */
+
+body .mtfe-ph.is-sash .mtfe-ph__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    list-style: none;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumb {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumb::before {
+    display: none;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumb:not(:last-child)::after {
+    content: "â€º";
+    position: static;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    margin: 0 10px;
+    background: none;
+    border: 0;
+    transform: none;
+    transition: none;
+    font: 500 16px/1 "Inter Tight", system-ui, sans-serif;
+    color: #A3ACC2;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumb a,
+body .mtfe-ph.is-sash .mtfe-ph__crumb a:visited,
+body .mtfe-ph.is-sash .mtfe-ph__crumb>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font: 500 14px/1.2 "Inter Tight", system-ui, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ph-muted);
+    transition: color .2s ease;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumb a:hover {
+    color: var(--ph-royal);
+    background: none;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__crumb.is-current>span {
+    color: var(--ph-ink);
+    font-weight: 600;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__home,
+body .mtfe-ph.is-sash .mtfe-ph__live {
+    display: none !important;
+}
+
+/* copy */
+
+body .mtfe-ph.is-sash .mtfe-ph__over {
+    margin: 0 0 10px;
+    font: 700 12px/1 "Red Hat Mono", ui-monospace, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ph-coral);
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__over::before {
+    display: none;
+}
+
+body .mtfe-ph.is-sash h1.mtfe-ph__title {
+    margin: 0 !important;
+    font: 900 clamp(42px, 5.6vw, 80px)/.98 "Unbounded", system-ui, sans-serif !important;
+    letter-spacing: -.05em !important;
+    color: var(--ph-ink) !important;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__title .mtfe-ph__grad {
+    font: inherit;
+    color: var(--ph-ink);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+body .mtfe-ph.is-sash .mtfe-ph__sub {
+    margin: 16px 0 0;
+    max-width: 600px;
+    font: 500 17px/1.55 "Inter Tight", system-ui, sans-serif;
+    color: var(--ph-muted);
+}
+
+@media (max-width: 600px) {
+    body .mtfe-ph.is-sash {
+        padding: 40px 20px 40px;
+    }
+    body .mtfe-ph.is-sash .mtfe-ph__sub {
+        font-size: 16px;
+    }
+}
+
+/* @sash:end */

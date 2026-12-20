@@ -1,0 +1,17 @@
+export const COMPANY = {
+  name: 'Rebarra',
+  tagline: 'Construction & Renovation',
+  fullTitle: 'Rebarra – Construction & Renovation WordPress Theme',
+  phoneDisplay: '(206) 555-0199',
+  phoneHref: 'tel:+12065550199',
+  email: 'hello@rebarra.com',
+  emailHref: 'mailto:hello@rebarra.com',
+  location: 'Seattle & King County',
+  hours: 'Mon–Fri 7:30–17:30 · Sat 9–13',
+  warranty: '10-year workmanship warranty',
+  license: 'Licensed · Bonded · Insured',
+  logoDark: '/images/logo/rebarra-logo-dark.svg',
+  logoLight: '/images/logo/rebarra-logo-light.svg',
+  cartHref: 'https://demo.modeltheme.com/rebarra/cart/',
+  quoteHref: 'https://demo.modeltheme.com/rebarra/contact/',
+};

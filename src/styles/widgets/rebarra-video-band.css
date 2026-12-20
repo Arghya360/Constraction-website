@@ -1,0 +1,67 @@
+.gk-vband { position: relative; display: flex; align-items: flex-end; min-height: 680px; overflow: hidden; color: #FFFFFF; isolation: isolate; }
+.gk-vband.gk--dark { background-color: var(--gk-ink); background-image: none; }
+.gk-vband__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.gk .gk-vband__img, .gk .gk-vband__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gk-vband__img.is-zoom { animation: gk-vband-zoom 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes gk-vband-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+.gk-vband__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17, 17, 17, .94) 0%, rgba(17, 17, 17, .78) 42%, rgba(17, 17, 17, .35) 100%), linear-gradient(0deg, rgba(17, 17, 17, .9) 0%, rgba(17, 17, 17, 0) 45%); }
+.gk-vband__grid { position: absolute; inset: 0; background-color: transparent !important; opacity: .55; }
+.gk-vband__inner { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text play" "facts facts"; gap: 40px 48px; align-items: end; padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(48px, 6vw, 72px); }
+.gk-vband__text { grid-area: text; display: flex; flex-direction: column; gap: 20px; max-width: 720px; }
+.gk-vband__title { font-size: clamp(34px, 4.6vw, 64px); }
+.gk-vband__lead { font-size: 18px; line-height: 1.6; color: #D6D6D6; max-width: 560px; }
+.gk-vband__play { grid-area: play; display: inline-flex; align-items: center; gap: 18px; padding: 0; border: 0; background: none; color: #FFFFFF; cursor: pointer; text-align: left; font-family: var(--gk-body); }
+.gk-vband__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 104px; height: 104px; border-radius: 50%; background: var(--gk-accent); color: var(--gk-ink); transition: transform .3s; }
+.gk-vband__btn::before, .gk-vband__btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gk-accent); animation: gk-vband-pulse 2.4s ease-out infinite; }
+.gk-vband__btn::after { animation-delay: 1.2s; }
+@keyframes gk-vband-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+.gk-vband__btn svg { width: 34px; height: 34px; margin-left: 5px; fill: currentColor; }
+.gk-vband__play:hover .gk-vband__btn { transform: scale(1.06); }
+.gk-vband__play:focus-visible { outline: none; }
+.gk-vband__play:focus-visible .gk-vband__btn { box-shadow: 0 0 0 4px #FFFFFF; }
+.gk-vband__play-txt { display: flex; flex-direction: column; gap: 4px; }
+.gk-vband__play-txt strong { font-family: var(--gk-head); font-size: 18px; }
+.gk-vband__play-txt span { font-size: 14px; color: var(--gk-muted-dark); }
+.gk-vband__hint { grid-area: play; font-size: 13px; color: var(--gk-muted-dark); max-width: 220px; }
+.gk-vband__facts { grid-area: facts; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.gk-vband__fact { display: flex; align-items: baseline; gap: 14px; padding: 18px 20px; border-radius: var(--gk-radius); background: rgba(17, 17, 17, .55); border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.gk-vband__fact strong { font-family: var(--gk-head); font-size: 30px; line-height: 1; color: var(--gk-accent); }
+.gk-vband__fact span { font-size: 14px; color: #D6D6D6; line-height: 1.35; }
+
+/* lightbox */
+.gk-vbox { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 10, 10, .9); }
+.gk-vbox__frame { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; background: #000000; border-radius: 4px; overflow: hidden; }
+.gk-vbox__frame iframe, .gk-vbox__frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gk-vbox__close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border: 0; border-radius: 2px; background: var(--gk-accent, #C8F031); color: #111111; font-size: 28px; line-height: 1; cursor: pointer; }
+
+@media (max-width: 1024px) {
+    .gk-vband__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "play" "facts"; }
+}
+@media (max-width: 600px) {
+    .gk-vband { min-height: 560px; }
+    .gk-vband__btn { width: 80px; height: 80px; }
+    .gk-vband__fact strong { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .gk-vband__img.is-zoom, .gk-vband__btn::before, .gk-vband__btn::after { animation: none; }
+}
+
+/* video: clearer picture, stronger play button, icons on the facts */
+.gk-vband__shade { background: linear-gradient(90deg, rgba(17, 17, 17, .92) 0%, rgba(17, 17, 17, .6) 40%, rgba(17, 17, 17, .05) 78%), linear-gradient(0deg, rgba(17, 17, 17, .92) 0%, rgba(17, 17, 17, 0) 46%); }
+.gk-vband__grid { opacity: .25; }
+.gk .gk-vband__play, .gk .gk-vband__play:hover, .gk .gk-vband__play:focus { align-self: center; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #FFFFFF; letter-spacing: 0; text-transform: none; transform: none; }
+.gk-vband__btn { width: 128px; height: 128px; flex: none; }
+.gk-vband__btn svg { width: 44px; height: 44px; }
+.gk-vband__play-txt { text-shadow: 0 2px 14px rgba(0, 0, 0, .7); }
+.gk-vband__play-txt strong { font-size: 20px; }
+.gk-vband__play-txt span { font-size: 16px; color: #FFFFFF; }
+.gk-vband__facts { border-top: 0; padding-top: 0; }
+.gk-vband__fact { align-items: center; background: rgba(17, 17, 17, .82); transition: background-color .25s, color .25s, transform .25s; }
+.gk-vband__ico { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 3px; background: var(--gk-accent); color: var(--gk-ink); font-size: 19px; font-style: normal; }
+.gk-vband__ico svg { width: 20px; height: 20px; fill: currentColor; }
+.gk-vband__fact span { font-size: 16px; }
+@media (hover: hover) {
+    .gk-vband__fact:hover { background: #000000; transform: translateY(-4px); }
+    .gk .gk-vband__play:hover .gk-vband__btn { transform: scale(1.08); background: #FFFFFF; }
+}
+@media (max-width: 600px) { .gk-vband__btn { width: 84px; height: 84px; } .gk-vband__btn svg { width: 30px; height: 30px; } }

@@ -1,0 +1,57 @@
+.gk-about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.gk-about__media { position: relative; min-height: 640px; }
+.gk .gk-about__photo { position: absolute; top: 0; right: 0; width: 82%; height: 560px; object-fit: cover; border-radius: 6px; }
+.gk-about__badge { position: absolute; top: 28px; left: 0; z-index: 2; display: flex; flex-direction: column; gap: 6px; width: 170px; padding: 20px; border-radius: var(--gk-radius); background: var(--gk-accent); color: var(--gk-ink); }
+.gk-about__badge strong { font-family: var(--gk-head); font-size: 56px; line-height: 1; }
+.gk-about__badge span { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.gk .gk-about__person { left: 4%; bottom: 0; width: 46%; height: 520px; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .45)); }
+.gk-card:hover .gk-about__person { transform: none; }
+.gk-about__tag { position: absolute; left: 0; bottom: 28px; z-index: 4; display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: var(--gk-radius); background: #FFFFFF; color: var(--gk-ink); border-left: 4px solid var(--gk-accent); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6); }
+.gk-about__tag strong { font-family: var(--gk-head); font-size: 16px; }
+.gk-about__tag span { font-size: 13px; color: var(--gk-muted); }
+.gk-about__body { display: flex; flex-direction: column; gap: 24px; }
+.gk-about__text { font-size: 17px; line-height: 1.7; color: var(--gk-muted); }
+.gk--dark .gk-about__text { color: #CFCFCF; }
+.gk-about__text p + p { margin-top: 12px; }
+.gk-about__values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gk-about__value { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: var(--gk-radius); background: var(--gk-panel); border-top: 3px solid var(--gk-accent); }
+.gk--panel .gk-about__value { background: #FFFFFF; }
+.gk--dark .gk-about__value { background: #1A1A1A; }
+.gk-about__n { font-family: var(--gk-head); font-weight: 700; font-size: 12px; color: var(--gk-accent-text); }
+.gk--dark .gk-about__n { color: var(--gk-accent); }
+.gk-about__value strong { font-size: 17px; }
+.gk-about__value span:last-child { font-size: 14px; color: var(--gk-muted); }
+.gk--dark .gk-about__value span:last-child { color: var(--gk-muted-dark); }
+.gk-about__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+@media (max-width: 1024px) { .gk-about__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+    .gk-about__media { min-height: 500px; }
+    .gk .gk-about__photo { width: 100%; height: 420px; }
+    .gk .gk-about__person { width: 60%; height: 380px; left: 0; }
+    .gk-about__badge { width: 130px; padding: 14px; left: auto; right: 12px; top: 12px; }
+    .gk-about__badge strong { font-size: 40px; }
+    .gk-about__values { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* value card icons */
+.gk-about__vtop { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.gk-about__vicon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 2px; background: var(--gk-ink); color: var(--gk-accent); font-size: 17px; }
+.gk--dark .gk-about__vicon { background: var(--gk-accent); color: var(--gk-ink); }
+.gk-about__vicon svg { width: 17px; height: 17px; fill: currentColor; }
+.gk-about__value { transition: transform .25s, box-shadow .25s; }
+.gk-about__value:hover { transform: translateY(-3px); box-shadow: 0 20px 30px -24px rgba(17, 17, 17, .5); }
+
+/* verification stamp */
+.gk-about__stamp { position: absolute; right: -18px; bottom: 96px; z-index: 5; width: 150px; height: 150px; border-radius: 50%; background: var(--gk-accent); color: var(--gk-ink); box-shadow: 0 18px 36px -18px rgba(17, 17, 17, .55); transform: rotate(-8deg); }
+.gk-about__stamp-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gk-about__stamp.is-spin .gk-about__stamp-ring { animation: gk-stamp-spin 24s linear infinite; }
+@keyframes gk-stamp-spin { to { transform: rotate(360deg); } }
+.gk-about__stamp-edge { fill: none; stroke: var(--gk-ink); stroke-width: 2; stroke-dasharray: 2 4; }
+.gk-about__stamp-inner { fill: var(--gk-ink); }
+.gk-about__stamp text { font-family: var(--gk-head); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; fill: var(--gk-ink); }
+.gk-about__stamp-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--gk-accent); font-size: 30px; }
+.gk-about__stamp-icon svg { width: 30px; height: 30px; fill: currentColor; }
+@media (max-width: 600px) { .gk-about__stamp { width: 112px; height: 112px; right: 6px; bottom: auto; top: 150px; } .gk-about__stamp-icon { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .gk-about__stamp.is-spin .gk-about__stamp-ring { animation: none; } .gk-about__value { transition: none; } }
+
+.gk-about { overflow-x: clip; }

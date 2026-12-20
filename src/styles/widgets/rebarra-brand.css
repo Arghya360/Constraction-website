@@ -1,0 +1,105 @@
+.gk-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gk-ink);
+    text-decoration: none;
+}
+
+.gk-brand:hover {
+    color: var(--gk-ink);
+}
+
+.gk .gk-brand__mark,
+.gk-brand__mark {
+    width: 42px;
+    height: 42px;
+    flex: none;
+}
+
+.gk-brand__tile {
+    fill: var(--gk-ink);
+}
+
+.gk-brand__house {
+    fill: var(--gk-accent);
+}
+
+.gk-brand__door {
+    fill: var(--gk-ink);
+}
+
+.gk-brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.gk-brand__name {
+    font-family: var(--gk-head);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-transform: none;
+}
+
+.gk-brand__line {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gk-accent-text);
+}
+
+.gk-brand--light-text,
+.gk-brand--light-text:hover {
+    color: #FFFFFF;
+}
+
+.gk-brand--light-text .gk-brand__tile {
+    fill: var(--gk-accent);
+}
+
+.gk-brand--light-text .gk-brand__house {
+    fill: var(--gk-ink);
+}
+
+.gk-brand--light-text .gk-brand__door {
+    fill: var(--gk-accent);
+}
+
+.gk-brand--light-text .gk-brand__line {
+    color: var(--gk-accent);
+}
+
+.gk .gk-brand img,
+.gk-brand img {
+    height: 44px;
+    width: auto;
+    max-width: none;
+    display: block;
+}
+
+.gk-brand:hover .gk-brand__house {
+    transform: translateY(-1px);
+}
+
+.gk-brand__house {
+    transition: transform .2s;
+}
+
+@media (max-width: 767px) {
+    .gk-brand__name {
+        font-size: 19px;
+    }
+    .gk .gk-brand__mark,
+    .gk-brand__mark {
+        width: 36px;
+        height: 36px;
+    }
+    .gk-brand__line {
+        font-size: 10px;
+    }
+}

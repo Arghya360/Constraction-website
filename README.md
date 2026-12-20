@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rebarra – Construction & Renovation Website
+
+A Next.js (App Router) and TypeScript web application for **Rebarra**, a licensed, bonded, and insured general contractor serving Seattle & King County.
+
+## Tech Stack
+
+- **Framework:** Next.js `16.5.1` (App Router, Turbopack)
+- **UI Library:** React `19.3.1`
+- **Language:** TypeScript `^5`
+- **Animations:** GSAP `^3.15.1`
+- **Typography:** `Unbounded`, `Inter Tight`, and `Archivo Black` via `next/font/google`
+- **Icons & Styling:** Preserved theme/vendor CSS cascade with FontAwesome 4 & 5
+
+## Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Homepage (hero, stats, about split, crane bays, services, projects, video band, process, team, job board, reviews, blog wall, quote panel) |
+| `/services` | Services overview and detailed capabilities (`ServicesIndex`) |
+| `/portfolio` | Completed construction & renovation projects archive (`PortfolioArchive`) |
+| `/contact` | Contact board, office desks grid, interactive inquiry panel, and service area map |
+| `/sitemap.xml` | Generated XML sitemap (`src/app/sitemap.ts`) |
+| `/robots.txt` | Generated robots configuration (`src/app/robots.ts`) |
+
+## Project Structure
+
+```text
+nextjs/
+├── public/
+│   ├── fa4-fonts/              # FontAwesome 4.7 webfonts
+│   ├── webfonts/               # FontAwesome 5 webfonts
+│   └── images/                 # Local logos, hero, services, projects, team, and contact assets
+├── src/
+│   ├── app/                    # App Router pages, layout, globals.css, sitemap, robots
+│   ├── components/
+│   │   ├── layout/             # TopBar, Header, Navigation, Footer
+│   │   ├── sections/           # Page sections (BlueprintHero, ServicesIndex, PortfolioArchive, etc.)
+│   │   ├── ui/                 # Reusable UI primitives
+│   │   └── RebarraMotion.tsx   # GSAP scroll/motion effects
+│   ├── data/                   # Navigation and company metadata
+│   ├── styles/                 # Theme, Elementor, vendor, and widget stylesheets
+│   └── types/                  # Shared TypeScript interfaces
+├── next.config.ts
+├── eslint.config.mjs
+├── tsconfig.json
+└── package.json
+```
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
+cd nextjs
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Start the Next.js development server
+- `npm run build` — Build the production application
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
+- `npx tsc --noEmit` — Run TypeScript type checking
